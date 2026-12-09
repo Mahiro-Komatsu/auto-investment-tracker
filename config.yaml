@@ -1,0 +1,78 @@
+# Lifetime investment decision system v2 configuration
+# Amounts in JPY. Expense ratios / costs are editable assumptions, not live quotes.
+monthly_contribution_jpy: 30000
+risk_free_rate_annual: 0.005
+fx_ticker: "JPY=X"          # USD/JPY; USD asset price * rate = JPY price
+transaction_cost_rate: 0.001 # one-way assumption for rebalancing trades
+fx_cost_rate: 0.0005         # one-way assumption when converting currency
+tax:
+  nisa_rate: 0.0             # NISA: tax-free in this model
+  taxable_rate: 0.20315      # Japan listed-stock capital gains/dividends, for optional comparison
+rebalancing:
+  band_percentage_points: 5.0
+  review_month: 1            # annual review in January
+study_frame:
+  max_weight_of_total: 0.10  # individual stocks: study frame cap, separate from core
+user_inputs:                 # fill in to enable affordability flags; null = not judged
+  emergency_fund_months: null
+  monthly_income_jpy: null
+  monthly_essential_spending_jpy: null
+buckets:
+  global_equity:
+    label: "全世界株式"
+    ticker: "VT"
+    currency: "USD"
+    expense_ratio_annual: 0.0006
+    role: "core"
+    nisa_note: "つみたて投資枠の全世界株式インデックス投信に対応"
+  us_equity:
+    label: "米国株式（参考・傾斜用）"
+    ticker: "VTI"
+    currency: "USD"
+    expense_ratio_annual: 0.0003
+    role: "reference"
+    nisa_note: "S&P500 / 全米株式インデックス投信に対応。全世界株式と重なる"
+  japan_equity:
+    label: "日本株式（参考・傾斜用）"
+    ticker: "EWJ"
+    currency: "USD"
+    expense_ratio_annual: 0.0050
+    role: "reference"
+    nisa_note: "TOPIX / 日経225インデックス投信に対応。全世界株式と重なる"
+  bonds:
+    label: "債券（米国中心）"
+    ticker: "AGG"
+    currency: "USD"
+    expense_ratio_annual: 0.0003
+    role: "core"
+    nisa_note: "債券インデックス投信に対応。為替ヘッジ有無で性質が変わる"
+  gold:
+    label: "金"
+    ticker: "GLD"
+    currency: "USD"
+    expense_ratio_annual: 0.0040
+    role: "core"
+    nisa_note: "成長投資枠の金ETF等に対応"
+  cash:
+    label: "現金・短期国債"
+    ticker: "BIL"
+    currency: "USD"
+    expense_ratio_annual: 0.0014
+    role: "core"
+    nisa_note: "生活防衛資金は投資口座の外で円預金として持つのが原則"
+policy_portfolios:
+  growth:
+    label: "成長型 90/10"
+    weights: {global_equity: 0.85, bonds: 0.10, gold: 0.05}
+  balanced:
+    label: "バランス型 70/30"
+    weights: {global_equity: 0.65, bonds: 0.25, gold: 0.10}
+  conservative:
+    label: "保守型 50/50"
+    weights: {global_equity: 0.45, bonds: 0.40, gold: 0.10, cash: 0.05}
+simulation:
+  years: [10, 20, 30, 40]
+  paths: 2000
+  block_months: 12
+  seed: 42
+  assumed_annual_return_for_crash_illustration: 0.05
