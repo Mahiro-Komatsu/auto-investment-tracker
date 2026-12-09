@@ -21,12 +21,12 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install yfinance pandas numpy matplotlib tabulate
+        run: pip install yfinance pandas numpy scipy matplotlib tabulate
 
       - name: Fetch daily stock data into SQLite
         run: python fetch_data.py
 
-      - name: Run SQL & quantitative analysis
+      - name: Run SQL & quantitative decision analysis
         run: python analyze.py
 
       - name: Commit and push updated DB, README, and chart
@@ -34,5 +34,5 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add market_data.db performance.png README.md
-          git commit -m "Auto-update market data and quantitative analysis" || echo "No changes to commit"
+          git commit -m "Auto-update market data and investment signals" || echo "No changes to commit"
           git push
