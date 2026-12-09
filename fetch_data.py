@@ -1,4 +1,5 @@
 import sqlite3
+import time
 import yfinance as yf
 import pandas as pd
 
@@ -25,6 +26,17 @@ def init_db(conn):
     """)
     conn.commit()
 
+def download_with_retry(ticker, period, retries=5):
+    for attempt in range(retries):
+        try:
+            df = yf.download(ticker, period=period, auto_adjust=True, progress=False)
+            if not df.empty:
+                return df
+        except Exception as e:
+            print(f"Retry {attempt + 1}/{retries} for {ticker} due to: {e}")
+        time.sleep(3)
+    return pd.DataFrame()
+
 def fetch_and_store():
     conn = sqlite3.connect(DB_PATH)
     init_db(conn)
@@ -39,12 +51,14 @@ def fetch_and_store():
     ]
     cursor.executemany("INSERT OR REPLACE INTO tickers VALUES (?, ?, ?)", assets)
 
-    cursor.execute("SELECT COUNT(*) FROM daily_prices")
-    period = "1y" if cursor.fetchone()[0] == 0 else "5d"
-
     for ticker, _, _ in assets:
-        df = yf.download(ticker, period=period, auto_adjust=True, progress=False)
+        cursor.execute("SELECT COUNT(*) FROM daily_prices WHERE ticker = ?", (ticker,))
+        period = "1y" if cursor.fetchone()[0] < 100 else "5d"
+
+        print(f"Fetching {ticker} (period: {period})...")
+        df = download_with_retry(ticker, period)
         if df.empty:
+            print(f"Warning: No data retrieved for {ticker}")
             continue
         df = df.reset_index()
         if isinstance(df.columns, pd.MultiIndex):
@@ -55,10 +69,11 @@ def fetch_and_store():
                 "INSERT OR IGNORE INTO daily_prices VALUES (?, ?, ?, ?)",
                 (row["Date"].strftime("%Y-%m-%d"), ticker, float(row["Close"]), int(row["Volume"]))
             )
+        time.sleep(2)
 
     conn.commit()
     conn.close()
-    print(f"Database updated successfully (fetch period: {period}).")
+    print("Database updated successfully.")
 
 if __name__ == "__main__":
     fetch_and_store()
