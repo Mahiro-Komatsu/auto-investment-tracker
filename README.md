@@ -2,16 +2,16 @@
 
 An end-to-end quantitative investment pipeline powered by **Python, SQLite, SQL, and GitHub Actions**. It automatically collects daily prices, computes risk-return metrics, generates technical buy/wait signals, and optimizes portfolio weights.
 
-## Latest Investment Dashboard (Updated: 2026-12-21)
+## Latest Investment Dashboard (Updated: 2026-12-22)
 
 ### 1. Asset Signals & Risk-Return Metrics (Ranked by Sharpe Ratio)
 | ticker   | asset_class        |   Latest ($) |   Return (%) |   Volatility (%) |   Sharpe |   Max DD (%) |   RSI (14d) | Trend              | Action Signal     |
 |:---------|:-------------------|-------------:|-------------:|-----------------:|---------:|-------------:|------------:|:-------------------|:------------------|
-| SPY      | US Equity          |       731.48 |         8.25 |            15.32 |     0.29 |       -11.46 |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
-| QQQ      | Tech Equity        |       677.99 |         8.98 |            23.84 |     0.19 |       -19.9  |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
-| TLT      | Bond               |        79.98 |        -5.15 |            10.02 |    -0.27 |       -12.47 |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
-| GLD      | Commodity          |       331.29 |       -14.48 |            29.89 |    -0.32 |       -34.89 |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
-| NVDA     | AI / Semiconductor |       141.44 |       -23.23 |            53.13 |    -0.52 |       -49.3  |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
+| SPY      | US Equity          |          nan |          nan |            15.32 |     0.29 |       -11.46 |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
+| QQQ      | Tech Equity        |          nan |          nan |            23.84 |     0.19 |       -19.9  |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
+| TLT      | Bond               |          nan |          nan |            10.02 |    -0.27 |       -12.47 |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
+| GLD      | Commodity          |          nan |          nan |            29.89 |    -0.32 |       -34.89 |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
+| NVDA     | AI / Semiconductor |          nan |          nan |            53.13 |    -0.52 |       -49.3  |         nan | Downtrend (<SMA50) | WAIT (Weak Trend) |
 
 ### 2. Optimal Portfolio Allocation (Mean-Variance Optimization)
 * **Expected Annual Return:** `4.49%` | **Annualized Volatility:** `19.29%` | **Portfolio Sharpe Ratio:** `0.23`
