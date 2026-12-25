@@ -2,7 +2,7 @@
 
 An end-to-end quantitative investment pipeline powered by **Python, SQLite, SQL, and GitHub Actions**. It automatically collects daily prices, computes risk-return metrics, generates technical buy/wait signals, and optimizes portfolio weights.
 
-## Latest Investment Dashboard (Updated: 2026-12-23)
+## Latest Investment Dashboard (Updated: 2026-12-24)
 
 ### 1. Asset Signals & Risk-Return Metrics (Ranked by Sharpe Ratio)
 | ticker   | asset_class        |   Latest ($) |   Return (%) |   Volatility (%) |   Sharpe |   Max DD (%) |   RSI (14d) | Trend              | Action Signal     |
